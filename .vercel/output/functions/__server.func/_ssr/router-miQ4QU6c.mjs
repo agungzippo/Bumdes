@@ -3,7 +3,7 @@ import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider 
 import { T as redirect, c as lazyRouteComponent, d as Link, l as createFileRoute, m as useRouter, n as Scripts, o as createRouter, r as HeadContent, s as Outlet, u as createRootRouteWithContext } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BlvZZn99.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-miQ4QU6c.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-CS6cBxnS.css";
@@ -167,20 +167,28 @@ function RootShell({ children }) {
 function RootComponent() {
 	const { queryClient } = Route$13.useRouteContext();
 	(0, import_react.useEffect)(() => {
-		if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-			const registerSW = () => {
-				navigator.serviceWorker.register("/sw.js").then((registration) => {
-					console.log("Service Worker registered successfully with scope:", registration.scope);
-				}).catch((error) => {
-					console.error("Service Worker registration failed:", error);
+		if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+		const registerSW = async () => {
+			try {
+				const registration = await navigator.serviceWorker.register("/sw.js");
+				console.log("[SW] Registered, scope:", registration.scope);
+				registration.addEventListener("updatefound", () => {
+					const newWorker = registration.installing;
+					if (!newWorker) return;
+					newWorker.addEventListener("statechange", () => {
+						if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+							console.log("[SW] Update tersedia, memuat ulang...");
+							window.location.reload();
+						}
+					});
 				});
-			};
-			if (document.readyState === "complete") registerSW();
-			else {
-				window.addEventListener("load", registerSW);
-				return () => window.removeEventListener("load", registerSW);
+				if (navigator.onLine) setTimeout(() => prefetchRoutesForOffline(), 5e3);
+			} catch (error) {
+				console.error("[SW] Registrasi gagal:", error);
 			}
-		}
+		};
+		if (document.readyState === "complete") registerSW();
+		else window.addEventListener("load", registerSW, { once: true });
 	}, []);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(QueryClientProvider, {
 		client: queryClient,
@@ -189,6 +197,38 @@ function RootComponent() {
 			richColors: true
 		})]
 	});
+}
+/**
+* Prefetch semua route HTML secara diam-diam di background saat user online.
+* Service Worker akan menangkap setiap response dan menyimpannya ke cache.
+* Setelah ini, semua halaman dapat diakses tanpa internet.
+*/
+async function prefetchRoutesForOffline() {
+	const APP_ROUTES = [
+		"/login",
+		"/dashboard",
+		"/keuangan",
+		"/inventaris",
+		"/pelanggan",
+		"/pelayanan",
+		"/monitoring",
+		"/laporan",
+		"/sinkronisasi",
+		"/pengaturan",
+		"/unit-usaha"
+	];
+	console.log("[PWA] Memulai prefetch semua halaman untuk offline support...");
+	for (const route of APP_ROUTES) {
+		try {
+			await fetch(route, {
+				method: "GET",
+				credentials: "include"
+			});
+			console.log("[PWA] Halaman di-cache:", route);
+		} catch {}
+		await new Promise((resolve) => setTimeout(resolve, 200));
+	}
+	console.log("[PWA] Prefetch selesai — semua halaman siap untuk offline.");
 }
 var $$splitComponentImporter$12 = () => import("./login-2KEq1Xaw.mjs");
 var Route$12 = createFileRoute("/login")({ component: lazyRouteComponent($$splitComponentImporter$12, "component") });

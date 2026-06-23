@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F97316" />
+    <title>Offline — BUMDes Desa Benan</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+      }
+      .icon-wrap {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #fb923c, #ea580c);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+      }
+      .icon-wrap svg {
+        width: 40px;
+        height: 40px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      p {
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 12px;
+        color: #f97316;
+        margin-bottom: 32px;
+      }
+      .pulse {
+        width: 8px;
+        height: 8px;
+        background: #f97316;
+        border-radius: 50%;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #f97316;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: #ea580c;
+      }
+      .info {
+        margin-top: 24px;
+        padding: 16px;
+        background: #1e293b;
+        border-radius: 12px;
+        font-size: 12px;
+        color: #64748b;
+        text-align: left;
+      }
+      .info strong {
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M1 6s4-2 11-2 11 2 11 2" />
+          <path d="M1 12s4-2 11-2 11 2 11 2" />
+          <line x1="1" y1="18" x2="23" y2="18" />
+          <line x1="12" y1="2" x2="12" y2="22" />
+        </svg>
+      </div>
+
+      <div class="badge">
+        <div class="pulse"></div>
+        Mode Offline Aktif
+      </div>
+
+      <h1>Tidak Ada Koneksi Internet</h1>
+      <p>
+        Halaman ini belum pernah dimuat saat online, sehingga belum tersimpan di cache. Data yang
+        sudah tersimpan sebelumnya tetap aman dan tersedia.
+      </p>
+
+      <a href="/" class="btn" onclick="window.location.reload()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="1 4 1 10 7 10" />
+          <path d="M3.51 15a9 9 0 1 0 .49-3.36" />
+        </svg>
+        Coba Lagi
+      </a>
+
+      <div class="info">
+        <strong>💡 Tip Offline-First:</strong><br />
+        Kunjungi semua halaman (Dashboard, Keuangan, Inventaris, dll.) setidaknya sekali saat online
+        agar tersimpan di cache dan bisa diakses kapan saja tanpa internet.
+      </div>
+    </div>
+  </body>
+</html>

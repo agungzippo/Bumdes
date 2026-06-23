@@ -123,24 +123,41 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   useEffect(() => {
-    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-      const registerSW = () => {
-        navigator.serviceWorker
-          .register("/sw.js")
-          .then((registration) => {
-            console.log("Service Worker registered successfully with scope:", registration.scope);
-          })
-          .catch((error) => {
-            console.error("Service Worker registration failed:", error);
-          });
-      };
+    if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
 
-      if (document.readyState === "complete") {
-        registerSW();
-      } else {
-        window.addEventListener("load", registerSW);
-        return () => window.removeEventListener("load", registerSW);
+    const registerSW = async () => {
+      try {
+        const registration = await navigator.serviceWorker.register("/sw.js");
+        console.log("[SW] Registered, scope:", registration.scope);
+
+        // Dengarkan jika ada SW baru yang terpasang
+        registration.addEventListener("updatefound", () => {
+          const newWorker = registration.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener("statechange", () => {
+            if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+              // SW baru siap — reload untuk mendapatkan versi terbaru
+              console.log("[SW] Update tersedia, memuat ulang...");
+              window.location.reload();
+            }
+          });
+        });
+
+        // Prefetch semua halaman di background agar tersedia offline
+        // Dilakukan 5 detik setelah halaman selesai dimuat agar tidak
+        // mengganggu performa loading halaman utama
+        if (navigator.onLine) {
+          setTimeout(() => prefetchRoutesForOffline(), 5000);
+        }
+      } catch (error) {
+        console.error("[SW] Registrasi gagal:", error);
       }
+    };
+
+    if (document.readyState === "complete") {
+      registerSW();
+    } else {
+      window.addEventListener("load", registerSW, { once: true });
     }
   }, []);
 
@@ -150,4 +167,45 @@ function RootComponent() {
       <Toaster position="top-right" richColors />
     </QueryClientProvider>
   );
+}
+
+/**
+ * Prefetch semua route HTML secara diam-diam di background saat user online.
+ * Service Worker akan menangkap setiap response dan menyimpannya ke cache.
+ * Setelah ini, semua halaman dapat diakses tanpa internet.
+ */
+async function prefetchRoutesForOffline() {
+  // Daftar semua halaman aplikasi yang perlu di-cache untuk offline
+  const APP_ROUTES = [
+    "/login",
+    "/dashboard",
+    "/keuangan",
+    "/inventaris",
+    "/pelanggan",
+    "/pelayanan",
+    "/monitoring",
+    "/laporan",
+    "/sinkronisasi",
+    "/pengaturan",
+    "/unit-usaha",
+  ];
+
+  console.log("[PWA] Memulai prefetch semua halaman untuk offline support...");
+
+  for (const route of APP_ROUTES) {
+    try {
+      // fetch dengan credentials agar session cookies ikut serta
+      await fetch(route, {
+        method: "GET",
+        credentials: "include",
+      });
+      console.log("[PWA] Halaman di-cache:", route);
+    } catch {
+      // Jika gagal (mungkin butuh autentikasi), lanjut ke halaman berikutnya
+    }
+    // Jeda kecil agar tidak terlalu membebani bandwidth
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+
+  console.log("[PWA] Prefetch selesai — semua halaman siap untuk offline.");
 }
