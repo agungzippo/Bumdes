@@ -191,7 +191,8 @@ async function handleNavigationRequest(request) {
     console.log("[SW v5] Offline — mencari cache untuk:", request.url);
 
     // 2. Coba cari HTML halaman ini di cache (exact URL match)
-    const exactCached = await cache.match(request.url);
+    // Gunakan ignoreVary: true karena Vercel SSR mungkin menambahkan Vary: Accept
+    const exactCached = await cache.match(request.url, { ignoreVary: true, ignoreSearch: true });
     if (exactCached) {
       console.log("[SW v5] Serving cached page:", request.url);
       return exactCached;
@@ -201,7 +202,7 @@ async function handleNavigationRequest(request) {
     const cleanUrl = new URL(request.url);
     cleanUrl.search = "";
     cleanUrl.hash = "";
-    const cleanCached = await cache.match(cleanUrl.toString());
+    const cleanCached = await cache.match(cleanUrl.toString(), { ignoreVary: true, ignoreSearch: true });
     if (cleanCached) {
       console.log("[SW v5] Serving cached clean URL:", cleanUrl.toString());
       return cleanCached;
@@ -209,7 +210,7 @@ async function handleNavigationRequest(request) {
 
     // 4. Last resort: sajikan offline.html
     console.log("[SW v5] Halaman tidak di-cache, menampilkan offline.html");
-    const offlinePage = await cache.match("/offline.html");
+    const offlinePage = await cache.match("/offline.html", { ignoreVary: true, ignoreSearch: true });
     if (offlinePage) return offlinePage;
 
     // 5. Jika offline.html juga tidak ada (edge case), return minimal HTML
