@@ -1,107 +1,137 @@
-const CACHE_NAME = "bumdes-sync-pro-v1";
-const STATIC_ASSETS = ["/", "/manifest.json", "/icon.svg", "/icon-192.png", "/icon-512.png"];
+// BUMDes Desa Benan — Service Worker v2
+// Strategi: Cache-First untuk aset statis, Network-First untuk navigasi halaman.
 
-// Install Event: Cache core files immediately
+const CACHE_VERSION = "v2";
+const CACHE_NAME = `bumdes-sync-pro-${CACHE_VERSION}`;
+
+const PRECACHE_ASSETS = [
+  "/",
+  "/login",
+  "/manifest.json",
+  "/icon.svg",
+  "/icon-192.png",
+  "/icon-512.png",
+];
+
+// ─── INSTALL ───────────────────────────────────────────────────────────────────
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then((cache) => {
-        console.log("[Service Worker] Pre-caching offline app shell");
-        return cache.addAll(STATIC_ASSETS);
+        console.log("[SW] Pre-caching core assets");
+        // addAll akan gagal jika salah satu asset tidak ditemukan,
+        // jadi kita tambahkan satu per satu untuk ketahanan.
+        return Promise.allSettled(PRECACHE_ASSETS.map((url) => cache.add(url).catch(() => {})));
       })
       .then(() => self.skipWaiting()),
   );
 });
 
-// Activate Event: Clean up old caches
+// ─── ACTIVATE ──────────────────────────────────────────────────────────────────
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((cacheNames) => {
-        return Promise.all(
-          cacheNames.map((cache) => {
-            if (cache !== CACHE_NAME) {
-              console.log("[Service Worker] Clearing old cache:", cache);
-              return caches.delete(cache);
-            }
-          }),
-        );
-      })
+      .then((cacheNames) =>
+        Promise.all(
+          cacheNames
+            .filter((name) => name !== CACHE_NAME)
+            .map((name) => {
+              console.log("[SW] Menghapus cache lama:", name);
+              return caches.delete(name);
+            }),
+        ),
+      )
       .then(() => self.clients.claim()),
   );
 });
 
-// Fetch Event: Handle requests with specific strategies
+// ─── FETCH ─────────────────────────────────────────────────────────────────────
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // 1. Navigation requests (HTML pages / routes)
-  // Serve network-first, fallback to the root '/' shell if offline
+  // Abaikan request non-GET dan request ke luar origin
+  if (request.method !== "GET") return;
+  if (!url.origin.includes(self.location.hostname) && !isAllowedThirdParty(url)) return;
+
+  // 1. Navigasi halaman → Network First, fallback ke cache root "/"
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Keep a copy of the latest document in cache
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, responseClone);
-          });
-          return response;
-        })
-        .catch(() => {
-          // If offline, serve the cached root / index shell
-          return caches.match("/").then((cachedResponse) => {
-            return cachedResponse || caches.match("/index.html");
-          });
-        }),
-    );
+    event.respondWith(networkFirstWithFallback(request));
     return;
   }
 
-  // 2. Static assets & Third-party assets (fonts, styles, scripts)
-  // Serve from cache first, fetch from network in background (Stale-While-Revalidate)
-  const isStaticAsset =
-    url.origin === self.location.origin &&
-    (url.pathname.includes("/assets/") ||
-      url.pathname.endsWith(".js") ||
-      url.pathname.endsWith(".css") ||
-      url.pathname.endsWith(".svg") ||
-      url.pathname.endsWith(".png") ||
-      url.pathname.endsWith(".jpg") ||
-      url.pathname.endsWith(".jpeg") ||
-      url.pathname.endsWith(".ico") ||
-      url.pathname.endsWith(".woff2"));
-
-  const isGoogleFont =
-    url.hostname.includes("fonts.googleapis.com") || url.hostname.includes("fonts.gstatic.com");
-
-  if (isStaticAsset || isGoogleFont) {
-    event.respondWith(
-      caches.match(request).then((cachedResponse) => {
-        const fetchPromise = fetch(request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              const responseClone = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(request, responseClone);
-              });
-            }
-            return networkResponse;
-          })
-          .catch((err) => {
-            console.warn("[Service Worker] Background fetch failed for asset:", url.pathname, err);
-          });
-
-        // Return cached response immediately if available, otherwise wait for network fetch
-        return cachedResponse || fetchPromise;
-      }),
-    );
+  // 2. Aset statis (JS, CSS, gambar, font) → Cache First (Stale-While-Revalidate)
+  if (isStaticAsset(url)) {
+    event.respondWith(cacheFirstWithRevalidate(request));
     return;
   }
 
-  // 3. Default: Network-only for API requests and server functions
-  // (Data updates are local-first in localStorage, so this remains lightweight)
+  // 3. Font Google → Cache First
+  if (isGoogleFont(url)) {
+    event.respondWith(cacheFirstWithRevalidate(request));
+    return;
+  }
+
+  // 4. Default: Network only (untuk API calls, SSR endpoints, dsb.)
 });
+
+// ─── HELPERS ───────────────────────────────────────────────────────────────────
+
+function isStaticAsset(url) {
+  return (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith("/assets/") ||
+      /\.(js|css|svg|png|jpg|jpeg|ico|woff|woff2|ttf|webp|gif)$/.test(url.pathname))
+  );
+}
+
+function isGoogleFont(url) {
+  return (
+    url.hostname.includes("fonts.googleapis.com") || url.hostname.includes("fonts.gstatic.com")
+  );
+}
+
+function isAllowedThirdParty(url) {
+  return isGoogleFont(url);
+}
+
+async function networkFirstWithFallback(request) {
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch {
+    // Offline: sajikan dari cache, atau fallback ke root "/"
+    const cached =
+      (await caches.match(request)) || (await caches.match("/")) || (await caches.match("/login"));
+    if (cached) return cached;
+    // Jika benar-benar tidak ada cache sama sekali
+    return new Response(
+      "<h1>Aplikasi sedang offline</h1><p>Silakan hubungkan internet dan coba lagi.</p>",
+      {
+        status: 503,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      },
+    );
+  }
+}
+
+async function cacheFirstWithRevalidate(request) {
+  const cached = await caches.match(request);
+  const fetchPromise = fetch(request)
+    .then(async (networkResponse) => {
+      if (networkResponse && networkResponse.status === 200) {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, networkResponse.clone());
+      }
+      return networkResponse;
+    })
+    .catch(() => null);
+
+  return cached || (await fetchPromise);
+}
