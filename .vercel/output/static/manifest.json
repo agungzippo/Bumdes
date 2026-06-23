@@ -1,0 +1,30 @@
+{
+  "short_name": "BUMDes Benan",
+  "name": "Sistem Informasi BUMDes Desa Benan",
+  "description": "Sistem Informasi BUMDes Desa Benan berbasis Offline-Online",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#F97316",
+  "display": "standalone",
+  "orientation": "portrait"
+}
