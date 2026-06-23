@@ -43,32 +43,32 @@ self.addEventListener("install", (event) => {
         // CSS bundle utama
         "/assets/styles-CS6cBxnS.css",
         // JS bundle utama (entry point React app)
-        "/assets/index-DZC4uwyx.js",
+        "/assets/index-DxORjuPe.js",
         // Core utilities
         "/assets/useNavigate-32fiAMWF.js",
         "/assets/routes-DJ7LAi8J.js",
         "/assets/auth-DPmLWZh0.js",
         "/assets/wifi-mShN6W8E.js",
         // Layout & shared components
-        "/assets/AppShell-UuW96OcU.js",
+        "/assets/AppShell-BwL1I5t-.js",
         "/assets/ui-_5v_VPDR.js",
         // Icons
         "/assets/shield-check-B6Whnt81.js",
         "/assets/trash-2-d_jyFrEn.js",
         "/assets/download-CTCDydYi.js",
         // Route-level chunks (setiap halaman)
-        "/assets/_authenticated-DjX-v469.js",
-        "/assets/_authenticated.dashboard-DgRYLvN3.js",
-        "/assets/_authenticated.keuangan-DUWqAXSc.js",
-        "/assets/_authenticated.inventaris-2rFdiGrY.js",
-        "/assets/_authenticated.pelanggan-DCsNAMUK.js",
-        "/assets/_authenticated.pelayanan-xVMN90xq.js",
-        "/assets/_authenticated.monitoring-B24MgJy9.js",
-        "/assets/_authenticated.laporan-C-ObLqXN.js",
-        "/assets/_authenticated.sinkronisasi-B254yrfa.js",
-        "/assets/_authenticated.pengaturan-CKxw1dim.js",
-        "/assets/_authenticated.unit-usaha-BYulJTnS.js",
-        "/assets/login-Bu4esp_S.js",
+        "/assets/_authenticated-BzHDqF6C.js",
+        "/assets/_authenticated.dashboard-CPMWcMUQ.js",
+        "/assets/_authenticated.keuangan-D2Eqk6xa.js",
+        "/assets/_authenticated.inventaris-DHjUhEqC.js",
+        "/assets/_authenticated.pelanggan-CTdiPKs6.js",
+        "/assets/_authenticated.pelayanan-cSVUsR91.js",
+        "/assets/_authenticated.monitoring-DuH4afo9.js",
+        "/assets/_authenticated.laporan-Da0MNdSI.js",
+        "/assets/_authenticated.sinkronisasi-tWBP0VM8.js",
+        "/assets/_authenticated.pengaturan-8_oBkz0I.js",
+        "/assets/_authenticated.unit-usaha-CIiQNkt8.js",
+        "/assets/login-TUcfa6CO.js",
         // Chart library (recharts)
         "/assets/BarChart-Dwlx0Vfh.js",
       ];
