@@ -194,9 +194,10 @@ async function prefetchRoutesForOffline() {
 
   for (const route of APP_ROUTES) {
     try {
-      // fetch dengan credentials agar session cookies ikut serta
+      // fetch dengan custom header agar SW mengenali ini sebagai request HTML yang harus di-cache
       await fetch(route, {
         method: "GET",
+        headers: { "x-pwa-prefetch": "1" },
         credentials: "include",
       });
       console.log("[PWA] Halaman di-cache:", route);

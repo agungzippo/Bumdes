@@ -3,7 +3,7 @@ import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider 
 import { T as redirect, c as lazyRouteComponent, d as Link, l as createFileRoute, m as useRouter, n as Scripts, o as createRouter, r as HeadContent, s as Outlet, u as createRootRouteWithContext } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-miQ4QU6c.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-BUYUxRfk.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-CS6cBxnS.css";
@@ -222,6 +222,7 @@ async function prefetchRoutesForOffline() {
 		try {
 			await fetch(route, {
 				method: "GET",
+				headers: { "x-pwa-prefetch": "1" },
 				credentials: "include"
 			});
 			console.log("[PWA] Halaman di-cache:", route);

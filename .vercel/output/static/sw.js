@@ -19,7 +19,7 @@
 // hydration mismatch → React crash → blank page.
 // ================================================================
 
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const CACHE_NAME = `bumdes-pwa-${CACHE_VERSION}`;
 
 // ─── INSTALL ────────────────────────────────────────────────────────────────────
@@ -133,12 +133,15 @@ self.addEventListener("fetch", (event) => {
   // Abaikan non-HTTP protocols (chrome-extension, etc.)
   if (!url.protocol.startsWith("http")) return;
 
-  // ── NAVIGASI (request untuk halaman HTML) ───────────────────────────────────
+  // ── NAVIGASI & PREFETCH (request untuk halaman HTML) ────────────────────────
   // Ini yang paling kritis untuk offline support.
   // Gunakan "Network First, Cache Fallback" strategy:
   //   Online → ambil dari server (fresh SSR HTML) → simpan ke cache → return
   //   Offline → cari HTML yang sudah dicache → jika tidak ada → offline.html
-  if (request.mode === "navigate") {
+  const isNavigate = request.mode === "navigate";
+  const isPrefetch = request.headers.get("x-pwa-prefetch") === "1";
+
+  if (isNavigate || isPrefetch) {
     event.respondWith(handleNavigationRequest(request));
     return;
   }
@@ -172,9 +175,9 @@ async function handleNavigationRequest(request) {
 
     if (networkResponse.ok) {
       // Simpan response SSR HTML ke cache untuk offline use nanti
-      // PENTING: clone() dulu karena response hanya bisa dibaca sekali
-      await cache.put(request, networkResponse.clone());
-      console.log("[SW v4] Cached navigation:", request.url);
+      // Gunakan request.url sebagai key agar konsisten dengan cache.match
+      await cache.put(request.url, networkResponse.clone());
+      console.log("[SW v5] Cached navigation/prefetch:", request.url);
       return networkResponse;
     }
 
@@ -185,12 +188,12 @@ async function handleNavigationRequest(request) {
     return networkResponse;
   } catch {
     // OFFLINE: Tidak bisa reach server
-    console.log("[SW v4] Offline — mencari cache untuk:", request.url);
+    console.log("[SW v5] Offline — mencari cache untuk:", request.url);
 
     // 2. Coba cari HTML halaman ini di cache (exact URL match)
-    const exactCached = await cache.match(request);
+    const exactCached = await cache.match(request.url);
     if (exactCached) {
-      console.log("[SW v4] Serving cached page:", request.url);
+      console.log("[SW v5] Serving cached page:", request.url);
       return exactCached;
     }
 
@@ -200,12 +203,12 @@ async function handleNavigationRequest(request) {
     cleanUrl.hash = "";
     const cleanCached = await cache.match(cleanUrl.toString());
     if (cleanCached) {
-      console.log("[SW v4] Serving cached clean URL:", cleanUrl.toString());
+      console.log("[SW v5] Serving cached clean URL:", cleanUrl.toString());
       return cleanCached;
     }
 
     // 4. Last resort: sajikan offline.html
-    console.log("[SW v4] Halaman tidak di-cache, menampilkan offline.html");
+    console.log("[SW v5] Halaman tidak di-cache, menampilkan offline.html");
     const offlinePage = await cache.match("/offline.html");
     if (offlinePage) return offlinePage;
 
@@ -259,6 +262,15 @@ async function handleStaticAsset(request) {
     return networkResponse;
   } catch {
     // Offline dan tidak ada di cache
+    // Jika file JS yang diminta (biasanya file lama dari cache sebelumnya),
+    // jangan kembalikan text error karena akan membuat browser crash (SyntaxError)
+    if (request.url.endsWith(".js")) {
+      return new Response("/* JS lama tidak tersedia saat offline */", {
+        status: 200,
+        headers: { "Content-Type": "application/javascript" },
+      });
+    }
+
     return new Response("Asset tidak tersedia offline.", {
       status: 503,
       headers: { "Content-Type": "text/plain; charset=utf-8" },

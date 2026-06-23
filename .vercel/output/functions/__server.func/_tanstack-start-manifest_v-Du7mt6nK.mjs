@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-BF9M5N4O.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-Du7mt6nK.js
 var tsrStartManifest = () => ({
 	routes: {
 		__root__: {
@@ -9,7 +9,7 @@ var tsrStartManifest = () => ({
 				"/login"
 			],
 			assets: void 0,
-			preloads: ["/assets/index-DZC4uwyx.js", "/assets/useNavigate-32fiAMWF.js"]
+			preloads: ["/assets/index-DxORjuPe.js", "/assets/useNavigate-32fiAMWF.js"]
 		},
 		"/": {
 			filePath: "/Users/macbookpro/Project/bumdes-sync-pro-main/src/routes/index.tsx",
@@ -32,14 +32,14 @@ var tsrStartManifest = () => ({
 				"/_authenticated/unit-usaha"
 			],
 			assets: void 0,
-			preloads: ["/assets/_authenticated-DjX-v469.js", "/assets/auth-DPmLWZh0.js"]
+			preloads: ["/assets/_authenticated-BzHDqF6C.js", "/assets/auth-DPmLWZh0.js"]
 		},
 		"/login": {
 			filePath: "/Users/macbookpro/Project/bumdes-sync-pro-main/src/routes/login.tsx",
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/login-Bu4esp_S.js",
+				"/assets/login-TUcfa6CO.js",
 				"/assets/wifi-mShN6W8E.js",
 				"/assets/auth-DPmLWZh0.js"
 			]
@@ -49,8 +49,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.dashboard-DgRYLvN3.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.dashboard-CPMWcMUQ.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/BarChart-Dwlx0Vfh.js",
 				"/assets/wifi-mShN6W8E.js",
 				"/assets/shield-check-B6Whnt81.js"
@@ -61,8 +61,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.inventaris-2rFdiGrY.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.inventaris-DHjUhEqC.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/trash-2-d_jyFrEn.js",
 				"/assets/ui-_5v_VPDR.js"
 			]
@@ -72,8 +72,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.keuangan-DUWqAXSc.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.keuangan-D2Eqk6xa.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/wifi-mShN6W8E.js",
 				"/assets/trash-2-d_jyFrEn.js",
 				"/assets/ui-_5v_VPDR.js"
@@ -84,8 +84,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.laporan-C-ObLqXN.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.laporan-Da0MNdSI.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/wifi-mShN6W8E.js",
 				"/assets/download-CTCDydYi.js",
 				"/assets/ui-_5v_VPDR.js"
@@ -96,8 +96,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.monitoring-B24MgJy9.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.monitoring-DuH4afo9.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/BarChart-Dwlx0Vfh.js",
 				"/assets/ui-_5v_VPDR.js"
 			]
@@ -107,8 +107,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.pelanggan-DCsNAMUK.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.pelanggan-CTdiPKs6.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/trash-2-d_jyFrEn.js",
 				"/assets/ui-_5v_VPDR.js"
 			]
@@ -118,8 +118,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.pelayanan-xVMN90xq.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.pelayanan-cSVUsR91.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/ui-_5v_VPDR.js"
 			]
 		},
@@ -128,8 +128,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.pengaturan-CKxw1dim.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.pengaturan-8_oBkz0I.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/wifi-mShN6W8E.js",
 				"/assets/download-CTCDydYi.js",
 				"/assets/ui-_5v_VPDR.js",
@@ -141,8 +141,8 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.sinkronisasi-B254yrfa.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.sinkronisasi-tWBP0VM8.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/wifi-mShN6W8E.js",
 				"/assets/ui-_5v_VPDR.js"
 			]
@@ -152,14 +152,14 @@ var tsrStartManifest = () => ({
 			children: void 0,
 			assets: void 0,
 			preloads: [
-				"/assets/_authenticated.unit-usaha-BYulJTnS.js",
-				"/assets/AppShell-UuW96OcU.js",
+				"/assets/_authenticated.unit-usaha-CIiQNkt8.js",
+				"/assets/AppShell-BwL1I5t-.js",
 				"/assets/trash-2-d_jyFrEn.js",
 				"/assets/ui-_5v_VPDR.js"
 			]
 		}
 	},
-	clientEntry: "/assets/index-DZC4uwyx.js"
+	clientEntry: "/assets/index-DxORjuPe.js"
 });
 //#endregion
 export { tsrStartManifest };
