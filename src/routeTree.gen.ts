@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedUnitUsahaRouteImport } from './routes/_authenticated.unit-usaha'
 import { Route as AuthenticatedSinkronisasiRouteImport } from './routes/_authenticated.sinkronisasi'
+import { Route as AuthenticatedPenggunaRouteImport } from './routes/_authenticated.pengguna'
 import { Route as AuthenticatedPengaturanRouteImport } from './routes/_authenticated.pengaturan'
 import { Route as AuthenticatedPelayananRouteImport } from './routes/_authenticated.pelayanan'
 import { Route as AuthenticatedPelangganRouteImport } from './routes/_authenticated.pelanggan'
@@ -48,6 +49,11 @@ const AuthenticatedSinkronisasiRoute =
     path: '/sinkronisasi',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedPenggunaRoute = AuthenticatedPenggunaRouteImport.update({
+  id: '/pengguna',
+  path: '/pengguna',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedPengaturanRoute = AuthenticatedPengaturanRouteImport.update({
   id: '/pengaturan',
   path: '/pengaturan',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/pelanggan': typeof AuthenticatedPelangganRoute
   '/pelayanan': typeof AuthenticatedPelayananRoute
   '/pengaturan': typeof AuthenticatedPengaturanRoute
+  '/pengguna': typeof AuthenticatedPenggunaRoute
   '/sinkronisasi': typeof AuthenticatedSinkronisasiRoute
   '/unit-usaha': typeof AuthenticatedUnitUsahaRoute
 }
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/pelanggan': typeof AuthenticatedPelangganRoute
   '/pelayanan': typeof AuthenticatedPelayananRoute
   '/pengaturan': typeof AuthenticatedPengaturanRoute
+  '/pengguna': typeof AuthenticatedPenggunaRoute
   '/sinkronisasi': typeof AuthenticatedSinkronisasiRoute
   '/unit-usaha': typeof AuthenticatedUnitUsahaRoute
 }
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/_authenticated/pelanggan': typeof AuthenticatedPelangganRoute
   '/_authenticated/pelayanan': typeof AuthenticatedPelayananRoute
   '/_authenticated/pengaturan': typeof AuthenticatedPengaturanRoute
+  '/_authenticated/pengguna': typeof AuthenticatedPenggunaRoute
   '/_authenticated/sinkronisasi': typeof AuthenticatedSinkronisasiRoute
   '/_authenticated/unit-usaha': typeof AuthenticatedUnitUsahaRoute
 }
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/pelanggan'
     | '/pelayanan'
     | '/pengaturan'
+    | '/pengguna'
     | '/sinkronisasi'
     | '/unit-usaha'
   fileRoutesByTo: FileRoutesByTo
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/pelanggan'
     | '/pelayanan'
     | '/pengaturan'
+    | '/pengguna'
     | '/sinkronisasi'
     | '/unit-usaha'
   id:
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/_authenticated/pelanggan'
     | '/_authenticated/pelayanan'
     | '/_authenticated/pengaturan'
+    | '/_authenticated/pengguna'
     | '/_authenticated/sinkronisasi'
     | '/_authenticated/unit-usaha'
   fileRoutesById: FileRoutesById
@@ -220,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/sinkronisasi'
       fullPath: '/sinkronisasi'
       preLoaderRoute: typeof AuthenticatedSinkronisasiRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/pengguna': {
+      id: '/_authenticated/pengguna'
+      path: '/pengguna'
+      fullPath: '/pengguna'
+      preLoaderRoute: typeof AuthenticatedPenggunaRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/pengaturan': {
@@ -290,6 +309,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedPelangganRoute: typeof AuthenticatedPelangganRoute
   AuthenticatedPelayananRoute: typeof AuthenticatedPelayananRoute
   AuthenticatedPengaturanRoute: typeof AuthenticatedPengaturanRoute
+  AuthenticatedPenggunaRoute: typeof AuthenticatedPenggunaRoute
   AuthenticatedSinkronisasiRoute: typeof AuthenticatedSinkronisasiRoute
   AuthenticatedUnitUsahaRoute: typeof AuthenticatedUnitUsahaRoute
 }
@@ -303,6 +323,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedPelangganRoute: AuthenticatedPelangganRoute,
   AuthenticatedPelayananRoute: AuthenticatedPelayananRoute,
   AuthenticatedPengaturanRoute: AuthenticatedPengaturanRoute,
+  AuthenticatedPenggunaRoute: AuthenticatedPenggunaRoute,
   AuthenticatedSinkronisasiRoute: AuthenticatedSinkronisasiRoute,
   AuthenticatedUnitUsahaRoute: AuthenticatedUnitUsahaRoute,
 }

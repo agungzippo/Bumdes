@@ -18,6 +18,7 @@ import {
   Bell,
   Moon,
   Sun,
+  UserCog,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { signOut, useOnline, useSession } from "@/lib/auth";
@@ -34,6 +35,7 @@ const nav = [
   { to: "/monitoring", icon: LineChart, label: "Monitoring" },
   { to: "/laporan", icon: FileBarChart, label: "Laporan" },
   { to: "/sinkronisasi", icon: RefreshCw, label: "Sinkronisasi" },
+  { to: "/pengguna", icon: UserCog, label: "Pengguna" },
   { to: "/pengaturan", icon: Settings, label: "Pengaturan" },
 ] as const;
 
@@ -74,6 +76,7 @@ export function AppShell({ children, title }: { children: ReactNode; title: stri
         </div>
         <nav className="p-3 space-y-1 overflow-y-auto h-[calc(100vh-4rem)]">
           {nav.map((item) => {
+            if (item.to === "/pengguna" && user?.role !== "Superadmin") return null;
             const active = pathname.startsWith(item.to);
             return (
               <Link

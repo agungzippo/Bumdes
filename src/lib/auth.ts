@@ -13,10 +13,13 @@ export function getSession(): User | null {
   }
 }
 
-export function signIn(email: string, _password: string): User | null {
+export function signIn(email: string, password: string): User | null {
   const db = loadDB();
   const user = db.users.find((u) => u.email.toLowerCase() === email.toLowerCase() && u.aktif);
   if (!user) return null;
+
+  if (user.password && user.password !== password) return null;
+
   localStorage.setItem(KEY, JSON.stringify(user));
   window.dispatchEvent(new Event("bumdes:auth"));
   return user;

@@ -1,0 +1,1 @@
+import{i as e,p as t,t as n,u as r}from"./useNavigate-DHYsYFwW.js";import{n as i}from"./index-gOMIPgnm.js";import{t as a}from"./auth-B3nMZ_BH.js";var o=t(r()),s=e();function c(){let e=n(),[t,r]=(0,o.useState)(!1);return(0,o.useEffect)(()=>{a()?r(!0):e({to:`/login`})},[e]),t?(0,s.jsx)(i,{}):null}export{c as component};

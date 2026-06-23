@@ -36,14 +36,6 @@ function LoginPage() {
     }, 400);
   }
 
-  const accounts = [
-    "admin@benan.id",
-    "direktur@benan.id",
-    "operator@benan.id",
-    "desa@benan.id",
-    "pendamping@benan.id",
-  ];
-
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       {/* Left visual panel */}
@@ -147,21 +139,6 @@ function LoginPage() {
               {loading ? "Memproses..." : "Masuk"}
             </button>
           </form>
-
-          <div className="mt-6 p-4 rounded-lg bg-muted text-xs">
-            <div className="font-semibold mb-2">Akun demo (password apa saja):</div>
-            <div className="grid gap-1">
-              {accounts.map((a) => (
-                <button
-                  key={a}
-                  onClick={() => setEmail(a)}
-                  className="text-left text-muted-foreground hover:text-primary font-mono"
-                >
-                  {a}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>

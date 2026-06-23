@@ -177,6 +177,7 @@ function RootComponent() {
 async function prefetchRoutesForOffline() {
   // Daftar semua halaman aplikasi yang perlu di-cache untuk offline
   const APP_ROUTES = [
+    "/",
     "/login",
     "/dashboard",
     "/keuangan",
@@ -186,6 +187,7 @@ async function prefetchRoutesForOffline() {
     "/monitoring",
     "/laporan",
     "/sinkronisasi",
+    "/pengguna",
     "/pengaturan",
     "/unit-usaha",
   ];

@@ -773,6 +773,62 @@ var Upload = createLucideIcon("upload", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var UserCog = createLucideIcon("user-cog", [
+	["path", {
+		d: "M10 15H6a4 4 0 0 0-4 4v2",
+		key: "1nfge6"
+	}],
+	["path", {
+		d: "m14.305 16.53.923-.382",
+		key: "1itpsq"
+	}],
+	["path", {
+		d: "m15.228 13.852-.923-.383",
+		key: "eplpkm"
+	}],
+	["path", {
+		d: "m16.852 12.228-.383-.923",
+		key: "13v3q0"
+	}],
+	["path", {
+		d: "m16.852 17.772-.383.924",
+		key: "1i8mnm"
+	}],
+	["path", {
+		d: "m19.148 12.228.383-.923",
+		key: "1q8j1v"
+	}],
+	["path", {
+		d: "m19.53 18.696-.382-.924",
+		key: "vk1qj3"
+	}],
+	["path", {
+		d: "m20.772 13.852.924-.383",
+		key: "n880s0"
+	}],
+	["path", {
+		d: "m20.772 16.148.924.383",
+		key: "1g6xey"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "15",
+		r: "3",
+		key: "gjjjvw"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Users = createLucideIcon("users", [
 	["path", {
 		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
@@ -880,4 +936,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { Check as A, FileText as C, Database as D, Download as E, ArrowUpRight as F, Activity as I, Building2 as M, Boxes as N, CircleX as O, Bell as P, LayoutDashboard as S, FileChartColumnIncreasing as T, Pencil as _, Users as a, Menu as b, Sun as c, Settings as d, Search as f, Plus as g, Printer as h, Wallet as i, ChartLine as j, CircleCheck as k, Store as l, RefreshCw as m, Wifi as n, Upload as o, RotateCcw as p, WifiOff as r, Trash2 as s, X as t, ShieldCheck as u, Moon as v, FileSpreadsheet as w, LogOut as x, MessagesSquare as y };
+export { CircleCheck as A, LayoutDashboard as C, Download as D, FileChartColumnIncreasing as E, Bell as F, ArrowUpRight as I, Activity as L, ChartLine as M, Building2 as N, Database as O, Boxes as P, LogOut as S, FileSpreadsheet as T, Plus as _, Users as a, MessagesSquare as b, Trash2 as c, ShieldCheck as d, Settings as f, Printer as g, RefreshCw as h, Wallet as i, Check as j, CircleX as k, Sun as l, RotateCcw as m, Wifi as n, UserCog as o, Search as p, WifiOff as r, Upload as s, X as t, Store as u, Pencil as v, FileText as w, Menu as x, Moon as y };

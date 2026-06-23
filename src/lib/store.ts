@@ -65,7 +65,9 @@ export interface User {
   id: string;
   nama: string;
   email: string;
+  password?: string;
   role:
+    | "Superadmin"
     | "Administrator"
     | "Direktur BUMDes"
     | "Operator BUMDes"
@@ -212,8 +214,17 @@ function seed(): DB {
     users: [
       {
         id: uid(),
+        nama: "Superadmin",
+        email: "superadmin@benan.id",
+        password: "superadmin",
+        role: "Superadmin",
+        aktif: true,
+      },
+      {
+        id: uid(),
         nama: "Administrator",
         email: "admin@benan.id",
+        password: "password",
         role: "Administrator",
         aktif: true,
       },
@@ -221,6 +232,7 @@ function seed(): DB {
         id: uid(),
         nama: "Direktur BUMDes",
         email: "direktur@benan.id",
+        password: "password",
         role: "Direktur BUMDes",
         aktif: true,
       },
@@ -228,6 +240,7 @@ function seed(): DB {
         id: uid(),
         nama: "Operator",
         email: "operator@benan.id",
+        password: "password",
         role: "Operator BUMDes",
         aktif: true,
       },
@@ -235,6 +248,7 @@ function seed(): DB {
         id: uid(),
         nama: "Kepala Desa",
         email: "desa@benan.id",
+        password: "password",
         role: "Pemerintah Desa",
         aktif: true,
       },
@@ -242,6 +256,7 @@ function seed(): DB {
         id: uid(),
         nama: "Pendamping",
         email: "pendamping@benan.id",
+        password: "password",
         role: "Pendamping Desa",
         aktif: true,
       },
