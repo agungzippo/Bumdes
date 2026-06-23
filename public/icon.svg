@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.15" />
+    </filter>
+  </defs>
+  
+  <!-- Icon Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  
+  <!-- Stylized BUMDes Building & Growth Shape -->
+  <g filter="url(#shadow)">
+    <!-- Base / Foundation -->
+    <rect x="128" y="340" width="256" height="32" rx="8" fill="url(#iconGrad)" />
+    
+    <!-- Pillars -->
+    <rect x="160" y="240" width="24" height="84" rx="4" fill="url(#iconGrad)" />
+    <rect x="244" y="240" width="24" height="84" rx="4" fill="url(#iconGrad)" />
+    <rect x="328" y="240" width="24" height="84" rx="4" fill="url(#iconGrad)" />
+    
+    <!-- Roof Structure (Triangular Cooperative Style) -->
+    <path d="M 256 120 L 396 224 L 116 224 Z" fill="url(#iconGrad)" />
+    
+    <!-- Center Growth Leaf / Synchronize Badge -->
+    <circle cx="256" cy="184" r="28" fill="#F97316" />
+    <path d="M 256 168 L 268 184 L 244 184 Z" fill="#FFFFFF" />
+    <path d="M 256 200 L 256 182" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+  </g>
+</svg>
