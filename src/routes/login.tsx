@@ -12,7 +12,7 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const nav = useNavigate();
   const online = useOnline();
-  const [email, setEmail] = useState("admin@benan.id");
+  const [email, setEmail] = useState("admin@bumdes.test");
   const [password, setPassword] = useState("password");
   const [loading, setLoading] = useState(false);
 
@@ -45,7 +45,7 @@ function LoginPage() {
             <Building2 className="w-6 h-6" />
           </div>
           <div>
-            <div className="font-display font-bold text-lg leading-tight">BUMDes Desa Benan</div>
+            <div className="font-display font-bold text-lg leading-tight">BUMDes Desa Contoh</div>
             <div className="text-xs opacity-80">Sistem Informasi Terintegrasi</div>
           </div>
         </div>
@@ -71,7 +71,7 @@ function LoginPage() {
           </div>
         </div>
         <div className="relative z-10 text-xs opacity-70">
-          © {new Date().getFullYear()} Pemerintah Desa Benan
+          © {new Date().getFullYear()} Pemerintah Desa Contoh
         </div>
         <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-primary/20 blur-3xl" />
         <div className="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-primary/10 blur-3xl" />
@@ -85,7 +85,7 @@ function LoginPage() {
               <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-display font-bold">BUMDes Desa Benan</div>
+              <div className="font-display font-bold">BUMDes Desa Contoh</div>
               <div className="text-xs text-muted-foreground">Sistem Informasi</div>
             </div>
           </div>
@@ -111,7 +111,7 @@ function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="mt-1 w-full h-11 rounded-lg border border-input bg-card px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                placeholder="anda@benan.id"
+                placeholder="anda@bumdes.test"
               />
             </div>
             <div>

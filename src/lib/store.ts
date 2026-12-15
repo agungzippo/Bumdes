@@ -113,7 +113,7 @@ function seed(): DB {
         status: "Aktif" as const,
       }),
       make({
-        nama: "Wisata Pantai Benan",
+        nama: "Wisata Pantai Desa",
         jenis: "Pariwisata",
         pengelola: "Rina Lestari",
         modal: 120_000_000,
@@ -181,7 +181,7 @@ function seed(): DB {
         kategori: "Kendaraan",
         jumlah: 4,
         kondisi: "Baik" as const,
-        lokasi: "Dermaga Benan",
+        lokasi: "Dermaga Desa",
       }),
       make({
         nama: "Pompa Air",
@@ -215,7 +215,7 @@ function seed(): DB {
       {
         id: uid(),
         nama: "Superadmin",
-        email: "superadmin@benan.id",
+        email: "superadmin@bumdes.test",
         password: "superadmin",
         role: "Superadmin",
         aktif: true,
@@ -223,7 +223,7 @@ function seed(): DB {
       {
         id: uid(),
         nama: "Administrator",
-        email: "admin@benan.id",
+        email: "admin@bumdes.test",
         password: "password",
         role: "Administrator",
         aktif: true,
@@ -231,7 +231,7 @@ function seed(): DB {
       {
         id: uid(),
         nama: "Direktur BUMDes",
-        email: "direktur@benan.id",
+        email: "direktur@bumdes.test",
         password: "password",
         role: "Direktur BUMDes",
         aktif: true,
@@ -239,7 +239,7 @@ function seed(): DB {
       {
         id: uid(),
         nama: "Operator",
-        email: "operator@benan.id",
+        email: "operator@bumdes.test",
         password: "password",
         role: "Operator BUMDes",
         aktif: true,
@@ -247,7 +247,7 @@ function seed(): DB {
       {
         id: uid(),
         nama: "Kepala Desa",
-        email: "desa@benan.id",
+        email: "desa@bumdes.test",
         password: "password",
         role: "Pemerintah Desa",
         aktif: true,
@@ -255,7 +255,7 @@ function seed(): DB {
       {
         id: uid(),
         nama: "Pendamping",
-        email: "pendamping@benan.id",
+        email: "pendamping@bumdes.test",
         password: "password",
         role: "Pendamping Desa",
         aktif: true,

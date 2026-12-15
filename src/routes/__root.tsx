@@ -71,21 +71,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#F97316" },
-      { title: "SI BUMDes Desa Benan" },
+      { title: "SI BUMDes" },
       {
         name: "description",
         content:
-          "Sistem Informasi BUMDes Desa Benan berbasis Offline-Online untuk pelayanan dan administrasi terintegrasi.",
+          "Sistem Informasi BUMDes berbasis Offline-Online untuk pelayanan dan administrasi terintegrasi.",
       },
-      { property: "og:title", content: "SI BUMDes Desa Benan" },
+      { property: "og:title", content: "SI BUMDes" },
       {
         property: "og:description",
-        content: "Sistem Informasi BUMDes Desa Benan berbasis Offline-Online.",
+        content: "Sistem Informasi BUMDes berbasis Offline-Online.",
       },
       { property: "og:type", content: "website" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "BUMDes Benan" },
+      { name: "apple-mobile-web-app-title", content: "SI BUMDes" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

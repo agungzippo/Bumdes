@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "short_name": "BUMDes Benan",
-  "name": "Sistem Informasi BUMDes Desa Benan",
-  "description": "Sistem Informasi BUMDes Desa Benan berbasis Offline-Online untuk pelayanan dan administrasi terintegrasi.",
+  "short_name": "SI BUMDes",
+  "name": "Sistem Informasi BUMDes",
+  "description": "Sistem Informasi BUMDes berbasis Offline-Online untuk pelayanan dan administrasi terintegrasi.",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -53,12 +53,12 @@ Aplikasi berisi data contoh dengan akun demo berikut (hanya untuk mencoba, **buk
 
 | Peran | Email | Password |
 | --- | --- | --- |
-| Superadmin | superadmin@benan.id | superadmin |
-| Administrator | admin@benan.id | password |
-| Direktur BUMDes | direktur@benan.id | password |
-| Operator BUMDes | operator@benan.id | password |
-| Pemerintah Desa | desa@benan.id | password |
-| Pendamping Desa | pendamping@benan.id | password |
+| Superadmin | superadmin@bumdes.test | superadmin |
+| Administrator | admin@bumdes.test | password |
+| Direktur BUMDes | direktur@bumdes.test | password |
+| Operator BUMDes | operator@bumdes.test | password |
+| Pemerintah Desa | desa@bumdes.test | password |
+| Pendamping Desa | pendamping@bumdes.test | password |
 
 > Autentikasi saat ini masih berbasis data lokal di browser. Untuk penggunaan nyata, sambungkan ke backend dengan autentikasi dan penyimpanan server yang aman.
 

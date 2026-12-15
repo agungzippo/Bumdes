@@ -53,7 +53,7 @@ function UnitUsahaPage() {
 
   return (
     <AppShell title="Data Unit Usaha">
-      <PageHeader title="Data Unit Usaha" subtitle="Daftar unit usaha BUMDes Desa Benan" />
+      <PageHeader title="Data Unit Usaha" subtitle="Daftar unit usaha BUMDes Desa Contoh" />
       <Toolbar
         search={q}
         onSearch={setQ}

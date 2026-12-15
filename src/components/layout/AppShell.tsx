@@ -71,7 +71,7 @@ export function AppShell({ children, title }: { children: ReactNode; title: stri
           </div>
           <div>
             <div className="font-display font-bold text-sm leading-tight">BUMDes</div>
-            <div className="text-xs text-sidebar-foreground/70 leading-tight">Desa Benan</div>
+            <div className="text-xs text-sidebar-foreground/70 leading-tight">Desa Contoh</div>
           </div>
         </div>
         <nav className="p-3 space-y-1 overflow-y-auto h-[calc(100vh-4rem)]">
@@ -118,7 +118,7 @@ export function AppShell({ children, title }: { children: ReactNode; title: stri
           <div className="flex-1 min-w-0">
             <h1 className="text-lg font-display font-semibold truncate">{title}</h1>
             <div className="text-xs text-muted-foreground hidden sm:block">
-              Sistem Informasi BUMDes Desa Benan
+              Sistem Informasi BUMDes
             </div>
           </div>
 
@@ -165,7 +165,7 @@ export function AppShell({ children, title }: { children: ReactNode; title: stri
         <main className="flex-1 p-4 lg:p-6">{children}</main>
 
         <footer className="px-6 py-4 text-xs text-muted-foreground border-t border-border">
-          © {new Date().getFullYear()} BUMDes Desa Benan · Sistem Informasi berbasis Offline-Online
+          © {new Date().getFullYear()} BUMDes Desa Contoh · Sistem Informasi berbasis Offline-Online
         </footer>
       </div>
     </div>

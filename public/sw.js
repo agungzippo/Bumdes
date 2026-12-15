@@ -1,5 +1,5 @@
 // ================================================================
-// BUMDes Desa Benan — Service Worker v4 (Dynamic HTML Caching)
+// BUMDes Desa Contoh — Service Worker v4 (Dynamic HTML Caching)
 //
 // STRATEGI YANG BENAR untuk TanStack Start SSR + Offline:
 //

@@ -49,7 +49,7 @@ function LaporanPage() {
         Jumlah: k.jumlah,
         Status: k.approval,
       })),
-      html: () => `<h1>Laporan Keuangan</h1><div class="sub">BUMDes Desa Benan · ${new Date().toLocaleDateString("id-ID")}</div>
+      html: () => `<h1>Laporan Keuangan</h1><div class="sub">BUMDes Desa Contoh · ${new Date().toLocaleDateString("id-ID")}</div>
         <table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody>
         ${db.keuangan.map((k) => `<tr><td>${k.tanggal.slice(0, 10)}</td><td>${k.jenis}</td><td>${k.kategori}</td><td>${k.keterangan}</td><td>${formatIDR(k.jumlah)}</td></tr>`).join("")}
         </tbody></table>`,
@@ -64,7 +64,7 @@ function LaporanPage() {
         Modal: u.modal,
         Status: u.status,
       })),
-      html: () => `<h1>Laporan Unit Usaha</h1><div class="sub">BUMDes Desa Benan</div>
+      html: () => `<h1>Laporan Unit Usaha</h1><div class="sub">BUMDes Desa Contoh</div>
         <table><thead><tr><th>Nama</th><th>Jenis</th><th>Pengelola</th><th>Modal</th><th>Status</th></tr></thead><tbody>
         ${db.units.map((u) => `<tr><td>${u.nama}</td><td>${u.jenis}</td><td>${u.pengelola}</td><td>${formatIDR(u.modal)}</td><td>${u.status}</td></tr>`).join("")}
         </tbody></table>`,
